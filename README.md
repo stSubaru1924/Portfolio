@@ -4,7 +4,7 @@
 
 ### 温泉を題材にしたライティング　Blender Cycle環境(Shader（HLSL）制作時は以下のようなノードを組んでからコードに落とし込んでいます)<br>
 水面、岩のShader、タオルのファー表現は自作（ジオメトリノード、シェーディング）<br>
-<img width="600" alt="温泉" src="https://github.com/user-attachments/assets/70506b04-cb81-4385-b082-0408980b836d" />
+<img width="600" height="1080" alt="温泉" src="https://github.com/user-attachments/assets/916845d6-068c-4948-9be2-b6149b87fced" />
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/0495fb36-4384-4c52-b55d-4586335cedb8" />
 
 
