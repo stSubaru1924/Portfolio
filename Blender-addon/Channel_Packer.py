@@ -2,7 +2,7 @@ import bpy
 import numpy as np
 
 #シェーディングノードで作成したマテリアルのチャンネルパッキングを行うアドオン
-#現在はMetalicとRoughhnessのみ対応
+#現在はMetalicとRoughhnessのみ対応(Unity想定なので1-Roughness)
 
 bl_info = {
     "name" : "ChannelPacker",
@@ -153,7 +153,14 @@ class ChannelPacker(bpy.types.Operator):
                 #書き込み
                 baked_data = np.empty(resolution * resolution * 4, dtype=np.float32)
                 baked_texture.pixels.foreach_get(baked_data)
-                pack_data[:,:,i] = baked_data.reshape(resolution,resolution,4)[:,:,0]
+
+                pack_value = baked_data.reshape(resolution,resolution,4)[:,:,0]
+
+                #Unity向けにRoughhnessをSmoothnessに変換
+                if current_channel == "Roughness":
+                    pack_data[:,:,i] = 1-pack_value
+                else:
+                    pack_data[:,:,i] = pack_value
                 
                 #後始末(リンクを元に戻す)
                 node.links.remove(emssion_link)
@@ -162,7 +169,11 @@ class ChannelPacker(bpy.types.Operator):
                 node.nodes.remove(texnode)
 
             else:
-                pack_data[:,:,i] = linkedShader.inputs[current_channel].default_value
+                if current_channel == "Roughness":
+                    pack_data[:,:,i] = 1-linkedShader.inputs[current_channel].default_value
+                else:
+                    pack_data[:,:,i] = linkedShader.inputs[current_channel].default_value
+                
             
             
         packed_texture.pixels.foreach_set(pack_data.ravel())
